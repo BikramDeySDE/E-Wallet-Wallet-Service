@@ -1,5 +1,7 @@
 package com.bikram.E_Wallet.services.impl;
 
+import java.util.List;
+
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -35,6 +37,26 @@ public class WalletServiceImpl implements WalletService {
 			return addedWallet;
 		}
 		throw new ApplicationException("User doesn't exist with user-id : " + walletDto.getUserId());
+	}
+
+	@Override
+	public Wallet updateWalletBalance(WalletDto walletDto) {
+		Wallet wallet = walletRepository.findById(walletDto.getWalletId()).orElseThrow(()->new ApplicationException("Wallet doesn't exist with wallet-id : " + walletDto.getWalletId()));
+		wallet.setWalletBalance(walletDto.getWalletBalance());
+		Wallet updatedWallet = walletRepository.save(wallet);
+		return updatedWallet;
+	}
+
+	@Override
+	public Wallet getWalletById(Integer walletId) {
+		Wallet wallet = walletRepository.findById(walletId).orElseThrow(()->new ApplicationException("Wallet doesn't exist with wallet-id : " + walletId));
+		return wallet;
+	}
+
+	@Override
+	public List<Wallet> getAllWallets() {
+		List<Wallet> walletList = walletRepository.findAll();
+		return walletList;
 	}
 
 }
